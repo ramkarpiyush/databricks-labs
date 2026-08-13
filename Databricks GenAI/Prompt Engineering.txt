@@ -1,0 +1,150 @@
+# Prompt Engineering:
+	- Prompt Engineering is the practice of designing and refining instructions (prompts) given to AI models 
+		such as ChatGPT, Copilot, Claude, or Databricks Foundation Models.
+	- A good prompt helps:
+		- Get accurate responses
+		- Reduce hallucinations
+		- Control output format
+		- Save time
+		- Improve business outcomes
+		
+	- Prompt Engineering: What & Why?
+		- What?
+			- A prompt is the input we provide to an AI.	
+			- Examples:
+				- Questions
+				- Instructions
+				- Context
+				- Examples
+				- Documents
+		
+		- Why?
+			- AI models don't automatically know your goal.
+			- The better your instructions, the better the output.
+			
+# The Core Elements of a Good Prompt:
+	A good prompt usually contains:
+	1. Task
+		- What should AI do?
+			Example:	
+			Summarize this document.
+			
+	2. Context: 
+		- Background information.
+			Example:
+			This document is a software requirement specification.
+			
+	3. Constraints
+		- Limitations.
+			Example:
+			Keep the summary under 100 words.
+			
+	4. Output Format
+		- How should the result look?
+			Example:
+			Return output as bullet points.
+			
+	# Formula:
+			Task + Context + Constraints + Output Format
+		
+			Example:
+			Summarize the below meeting notes.
+			Audience: Project Manager.
+			Maximum 5 bullet points.
+			Include action items only.
+		 
+# Zero-Shot, One-Shot & Few-Shot Prompting:
+	1. Zero-Shot Prompting: No examples.
+	
+	2. One-Shot Prompting: Provide one example.
+	
+	3. Few-Shot Prompting: Provide multiple examples.
+	
+	- When to Use:
+		+---------------+-----------------------------------+					
+		|	Type		|		Use Case					|
+		+---------------+-----------------------------------+
+		|	Zero-shot	|	Simple tasks					|
+		|	One-shot	|	Similar pattern					|
+		|	Few-shot	|	Complex or structured output	|
+		+---------------+-----------------------------------+
+	
+# Using Output Templates: Output templates ensure consistent results.
+# Without Template: AI may return different formats every time.
+
+# Separating Instructions From Content
+	- Using clear separators:
+		1. Instructions
+		2. Context
+		3. Input Data
+		
+# Role-Based Prompting:
+	- Assigning a role helps AI respond from a specific perspective.
+	
+# Chain-of-Thought & Reasoning Prompts:
+	- Used when tasks require logical thinking and multiple steps.
+	1. Simple Prompt
+	2. Reasoning Prompt
+	
+# Context Injection (RAG Style Prompts)
+	- Instead of asking AI to rely only on its training data, we supply relevant documents.
+	- Examples
+		- HR Policy Chatbot
+		- IT Support Assistant
+		- Knowledge Base Search
+		- Confluence Documentation Search
+		- Databricks Genie
+	- Formula:
+		Context + Question = Better Answer
+		
+# Prompt Optimization & Iteration
+	- Prompt engineering is usually iterative.
+	
+	
+# Prompt Evaluation & Comparison
+	- How do we know one prompt is better than another?
+	- By evaluating outputs.
+	- Criteria
+		Accuracy: Is it correct?
+		Completeness: Did it answer everything?
+		Relevance: Did it stay on topic?
+		Format Compliance: Did it follow instructions?
+		Consistency: Does it give similar quality repeatedly?
+		
+		
+# Prompting with Databricks (Model Serving / Genie / Agents):
+	- Databricks provides multiple AI capabilities where prompt engineering plays a major role.
+	1. Databricks Model Serving
+		- Hosts LLMs and AI models through APIs.
+		- Prompt goes to the served model and returns a response.
+			Use Cases
+				- Chatbots
+				- Summarization
+				- Classification
+				- Content Generation
+	2. Databricks Genie
+		- Natural Language interface for data analytics.
+		- Users ask questions in English instead of SQL
+		- Best Practice
+			Provide:
+				- Business definitions
+				-Data descriptions
+				-Metrics definitions
+			to improve answers.
+			
+	3. Databricks Agents
+		- AI agents can:
+			- Retrieve data
+			- Call tools
+			- Execute workflows
+			- Generate responses
+		- The agent may:
+			- Search data
+			- Analyze results
+			- Generate summary
+			- Return report
+
+=========================================================================================================			
+# The quality of AI output is directly proportional to the quality of the prompt.
+# Clear instructions + Relevant context + Defined format = Better AI responses.
+=========================================================================================================

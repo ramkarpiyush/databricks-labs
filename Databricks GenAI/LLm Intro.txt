@@ -1,0 +1,179 @@
+# Transformer = the neural network architecture.
+# LLM = a large-scale language model that is typically built using the Transformer architecture.
+
+# Transformer Architecture:
+- Introduced in the 2017 paper "Attention Is All You Need", 
+	the Transformer replaced recurrent networks (RNNs/LSTMs) with a mechanism called self-attention.
+- Key components:
+	1. Token Embeddings: Converts words/subwords into numerical vectors.
+	2. Positional Encoding: Adds information about token order since Transformers process tokens in parallel.
+	3. Self-Attention:
+		- Allows each token to "look at" other relevant tokens in the sequence.
+		- Uses: Query (Q), Key (K), Value (V)
+	4. Multi-Head Attention: Multiple attention mechanisms run simultaneously to capture different relationships.
+	5. Feed-Forward Networks: Processes representations after attention.
+	6. Layer Normalization & Residual Connections: Improve training stability.	
+	
+	
+1. Transformer: "Attention Is All You Need":
+	- Attention:
+		- Instead of remembering everything equally, focus on the most relevant words.
+		- Query, Key, Value (QKV):
+			- Query: What am I looking for?
+			- Key: What information is available?
+			- Value: Actual content.
+		- Self-Attention:
+			- Every word looks at every other word.
+	- Multi-Head Attention
+		Example:
+		- One attention head may focus on: grammar
+		- Another on: meaning
+		- Another on: subject relationship
+		- Think: Several experts analyzing same sentence simultaneously.
+	- Positional Encoding
+		- Transformer reads all words together.
+		- Positional encoding tells model: Word position = important
+	- Feed-Forward Network(FFN):
+		- FFN is the component that processes each token's representation independently after the attention layer.
+
+# Note:		
+	1. Self-Attention answers: "Which other words should I pay attention to?"
+	2. Feed Forward Network answers: "Now that I have that information, how should I transform my understanding of this word?"
+	
+# Note:
+	Self-Attention mixes information across tokens, while the Feed Forward Network transforms each token's representation 
+	using learned neural-network computations to create richer semantic features.
+		
+	# Transformer Flow
+			Input Text
+				↓
+			Tokenization
+				↓
+			Embedding
+				↓
+			Positional Encoding
+				↓
+			Multi Head Attention
+				↓
+			Feed Forward Network
+				↓
+			Output
+
+2. Evaluation Metrics of LLM Models: 
+	- How do we know one LLM is better than another?
+
+	1. Perplexity (PPL):
+		- Perplexity measures how well a model predicts the next token in a sequence.
+		- Measures: How surprised is model by next word?
+		- Lower is better.
+		- A model assigning higher probabilities to correct words will have lower perplexity.
+	
+	2. Accuracy: 
+		- Measures percentage of correct predictions.
+		- Accuracy = CorrectPredictions/Total Predictions​
+	
+	3. Precision: 
+		- Among predicted positives, how many are correct.
+		- Precision = TP/(TP+FP)
+			Where:
+				TP = True Positive
+				FP = False Positive
+			
+	4. Recall:
+		- How many actual positives were identified.
+		- Recall = TP/(TP+FN)
+			Where:
+				FN = False Negative
+
+	5. F1 Score
+		- Balances Precision and Recall.
+		- Balances:
+			- Precision
+			- Recall
+		- Used in:
+			- QA
+			- Information Retrieval
+
+	6. BLEU:
+		(Bilingual Evaluation Understudy)
+		- Measures similarity between generated and reference text.
+		- Used for:
+			- Machine Translation
+			- Text Generation
+	
+	7. ROUGE:
+		(Recall-Oriented Understudy for Gisting Evaluation)
+		- Measures overlap of words/phrases.
+		- Used in Summarization
+		
+	8. METEOR
+		- Improves over BLEU by considering:
+			- Synonyms
+			- Stemming
+			- Word order
+			
+	9. Exact Match (EM):
+		- Used in Question Answering.
+	
+	6. Human Evaluation
+		- Measures:
+			- Accuracy
+			- Relevance
+			- Helpfulness
+			- Toxicity
+			- Hallucination
+	
+	7. LLM-as-a-Judge
+		- Use GPT-4 to evaluate another model.
+		- Checks:
+			- factual correctness
+			- answer quality
+			- completeness
+			
+3. What is Embedding?
+	- Embedding = numerical representation of meaning
+		- Machines understand numbers.
+		
+	- Cosine Similarity: 
+		- Measures similarity between vectors.
+		- Range: -1 to 1 
+		- Closer to 1 = similar
+		
+	- Chunking: Large documents exceed context limits.
+	
+	- Embedding Pipeline
+			Document
+				↓
+			Chunking
+				↓
+			Embedding Model
+				↓
+			Store Vectors
+				↓
+			Vector Database
+	
+	- Role in RAG: RAG = Retrieval Augmented Generat
+			User Question
+				↓
+			Embedding
+				↓
+			Vector Search
+				↓
+			Relevant Documents
+				↓
+			LLM Answer
+			
+	- Semantic Search: meaning matching
+
+4. Databricks LLM Endpoints (Model Serving)
+	- Making your AI model available through an API.
+	- Flow:
+			Trained Model
+				↓
+			Deploy
+				↓
+			Serving Endpoint
+				↓
+			Applications
+			
+5. Databricks Embeddings + Delta Tables + Vector Search

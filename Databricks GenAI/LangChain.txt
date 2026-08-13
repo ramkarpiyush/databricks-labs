@@ -1,0 +1,113 @@
+# LangChain as a framework that helps developers build AI applications by connecting Large Language Models (LLMs) 
+	with prompts, memory, databases, APIs, and business logic.
+	
+# LLM = Brain
+
+# LangChain = Complete Operating System that helps the brain work with data, memory, and tools.
+
+# LangChain Components:
+1. Schema
+	- A Schema defines the structure of data that moves between different LangChain components.
+	- Think of it as a predefined form.
+	- in LangChain, schemas define how information should be organized.
+	
+2. Model I/O
+	- Input sent to AI model
+	- Output received from AI model
+	
+	# I/O = Input / Output
+	- Example:
+		- Input:
+			Summarize the below document.
+	
+		- AI Model Processes:	
+			GPT, Llama, Claude, Mistral, etc.
+		
+		- Output
+			This document discusses cloud migration strategy.
+	
+	- Helps control:
+		- What goes into the model
+		- How responses come back
+		- Response formatting
+		
+3. Prompts
+	- A prompt is an instruction given to the AI.
+	- Prompt quality directly affects:
+		- Accuracy
+		- Completeness
+		- Readability
+	# Better Prompt = Better Response
+	
+4. Memory
+	- Memory allows AI applications to remember previous conversations or context.
+	- Without memory, every question is treated independently.
+	- Types of Memory:
+		1. Conversation Memory: Stores chat history.
+		2. Summary Memory: Instead of storing full conversation, stores summarized version.
+			- Benefits:
+				- Personalized experience
+				- Better chatbots
+				- Context-aware answers
+				
+5. Chains
+	- A Chain is a sequence of steps executed one after another.
+	- This sequence is called a chain:	
+		User Question
+			↓
+		Retrieve Documents
+			↓
+		Send Prompt To LLM
+			↓
+		Generate Response
+			↓
+		Format Output
+		
+	- LangChain Flow:
+		User Question
+			↓
+		Prompt
+			↓
+		Memory
+			↓
+		Model Input
+			↓
+		LLM
+			↓
+		Output Parser
+			↓
+		Final Response
+		
+		
+# Output Parsers
+	- An Output Parser converts AI responses into a structured format.
+	- AI normally gives text, but Applications prefer structured data
+	1. JSON Output Parser:
+		- JSON (JavaScript Object Notation) is a structured format widely used by applications, APIs, and databases.
+		- Real-World Use Cases
+			- Chatbots
+			- Web Applications
+			- APIs
+			- Databricks Workflows
+			- Reporting Systems
+		
+	2. XML Parser
+		- XML (eXtensible Markup Language) stores data using tags.
+		- Many legacy enterprise systems still use XML.
+		- Common in:
+			- Banking
+			- Insurance
+			- Government systems
+			- Enterprise integrations
+
+	3. List Parser
+		- Used when output should be returned as a list of items.
+		- Applications often need:
+			- Task lists
+			- Product lists
+			- Recommendation lists
+			- Keywords
+			- Action items
+			rather than plain text.
+		
+		

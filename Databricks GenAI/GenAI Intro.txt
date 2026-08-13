@@ -1,0 +1,191 @@
+# Generative AI:
+	It learns patterns from existing data and generates new content such as text, images, audio, video, code, or synthetic data.
+
+# Why are Generative Models Required?
+Purpose: Traditional AI primarily predicts or classifies, whereas generative models can create new data.
+
+# Need for Generative Models:
+	- Content generation at scale.
+	- Data augmentation for training ML models.
+	- Personalized user experiences.
+	- Automation of creative tasks.
+	- Simulation and synthetic data generation.
+
+# Applications:
+	- Chatbots
+	- Image generation
+	- Medical data synthesis
+	- Code generation
+	- Drug discovery
+
+# Generative models are required to create realistic new data, automate content creation, improve decision-making, 
+	and solve problems where obtaining real data is difficult or expensive.
+
+# Generative AI vs Discriminative Models	
+	- Generative Model: Creates a new cat image.
+	- Discriminative Model: Predicts whether an image contains a cat or dog.
+	- Generative models learn how data is generated and can create new samples, 
+		whereas discriminative models learn to distinguish between classes and make predictions
+		
+# Recent Advancements and Research in Generative AI
+1. Large Language Models (LLMs)
+	- GPT-4/5
+	- Llama
+	- Claude
+	- Gemini
+	
+2. Diffusion Models
+	- Stable Diffusion
+	- MidJourney
+	- DALL·E
+	
+3. Multimodal AI
+	- Handles text, image, audio, and video together.
+	
+4. Retrieval-Augmented Generation (RAG): Combines LLMs with external knowledge bases.
+
+5. Agentic AI: AI agents capable of reasoning and taking actions.
+
+6. Smaller Efficient Models
+	- Quantization
+	- Distillation
+	- Edge AI deployment
+7. Current Research Areas
+	- Hallucination reduction
+	- Explainable AI
+	- AI alignment
+	- Long-context memory
+	- AI safety and governance
+
+# Recent advancements include LLMs, multimodal systems, diffusion models, RAG architectures, AI agents, 
+	and research focusing on safety, reasoning, and efficient deployment.
+
+	
+# Segmentation and Tokenization
+# Segmentation: 
+	- Segmentation is the process of breaking large data into smaller meaningful units.
+	- breaking a document into manageable chunks before processing.
+	Examples
+	Text: "Generative AI is transforming industries."
+	Sentence Segmentation:
+	[Generative AI] [is transforming industries]
+	Applications:
+		- NLP preprocessing
+		- Text analysis
+		- Machine translation
+		
+	- Why Segmentation is Important?
+		- Makes text easier to process.
+		- Helps models understand context.
+		- Improves information retrieval in RAG systems.
+		- Reduces computational complexity.
+		
+	- Types of Segmentation:
+		1. Sentence Segmentation: Split text into sentences.
+			Example:
+			Input:
+				I love AI. It is fascinating.
+			Output:
+				["I love AI.", "It is fascinating."]
+		2. Word Segmentation: Split a sentence into words.
+			Example:
+			Input:
+				I love AI
+			Output:
+				["I", "love", "AI"]
+				
+		3. Document Segmentation: Split large documents into chunks.
+			Used in:
+				- RAG
+				- Search Engines
+				- Question Answering Systems
+		
+		4. Paragraph Segmentation: Splits text into paragraphs.
+		
+		5. Semantic Segmentation: Splits text based on meaning rather than size.
+			Example:
+				Generative AI creates content.
+				Machine Learning enables predictions.
+				Vector Databases store embeddings.
+			Output:
+				Topic 1: Generative AI
+				Topic 2: Machine Learning
+				Topic 3: Vector Databases
+				
+		6. Chunking: Splits text into chunks suitable for embeddings and LLM processing.
+			- Example:
+				Chunk 1:
+				Generative AI creates content.
+				It is widely used.
+				
+				Chunk 2:
+				Vector databases store embeddings.
+				They enable semantic search.
+			- Use Cases:
+				- RAG
+				- LangChain
+				- Azure OpenAI
+				- Vector Databases
+				
+			- Types of Chunking
+				1. Fixed-Size Chunking
+						- 1000 characters per chunk
+				2. Recursive Chunking
+						- Document → Paragraph → Sentence → Word
+				3. Semantic Chunking
+						- Split based on topic changes
+				4. Overlapping Chunking
+						- Chunk 1: Lines 1-10
+						- Chunk 2: Lines 8-18
+				
+	- Segmentation is the process of dividing large text into meaningful units such as sentences, paragraphs, or chunks to make processing easier.
+
+# Tokenization: 
+	- Tokenization is the process of converting text into smaller units called tokens that can be processed by machine learning models.
+	- Tokens are the basic units LLMs understand.
+	- Humans understand words. LLMs understand tokens.
+	- Example
+		Sentence: "AI is amazing"
+		
+		Word Tokens:
+			["AI", "is", "amazing"]
+	
+		Subword Tokens:
+			["A", "I", "is", "amaz", "ing"]
+
+	- Why Tokenization is Important?
+		- Converts text into machine-readable format.
+		- Creates vocabulary for LLMs.
+		- Reduces computational complexity.
+		
+	- Types of Tokenization
+		1. Word Tokenization
+		2. Character Tokenization
+		3. Subword Tokenization (BPE, WordPiece)
+		4. Sentence Tokenization
+		
+	- LLM Context
+		- GPT uses tokens instead of words.
+		- Cost and context window are measured in tokens.
+
+	- Segmentation divides data into meaningful sections, 
+		while tokenization converts text into tokens that language models use for training and inference."
+
+
+# Flow:
+		Document
+		↓
+		Segmentation (Chunking)
+		↓
+		Tokenization
+		↓
+		Embedding Generation
+		↓
+		Store Embeddings in Vector DB
+		↓
+		Similarity Search
+		↓
+		LLM Response Generation
+		
+# A Generative AI project lifecycle includes problem definition, data collection, preprocessing, model training or fine-tuning, 
+	evaluation, deployment, and continuous monitoring.

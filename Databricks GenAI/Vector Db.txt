@@ -1,0 +1,32 @@
+# What is a Vector?
+	- A vector is a numerical representation of data such as text, images, audio, or videos.
+	
+- Instead of storing raw text for searching, AI models convert text into high-dimensional vectors (embeddings) that capture semantic meaning.
+
+# What is a Vector Database?
+	- It is designed to store, manage, index, and search vector embeddings efficiently.
+	- Vector Database Searches based on meaning, Because the vectors are semantically similar.
+	
+# Architecture:
+		  Data
+			↓
+		Embedding Model: Converts text into vectors.
+			↓
+		Vector Generation
+			↓
+		Vector Storage
+			↓
+		Vector Index
+			↓
+		Similarity Search
+			↓
+		  Results
+		  
+		  
+# Similarity Engine:
+	- Measures closeness between vectors.
+	- Common metrics:
+		1. Cosine Similarity
+		2. Euclidean Distance
+		3. Dot Product
+		

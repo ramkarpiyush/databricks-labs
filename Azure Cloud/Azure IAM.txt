@@ -1,0 +1,257 @@
+================================================================================================
+# Azure Identity and Access Management
+================================================================================================
+
+		Tenant (Microsoft Entra ID)
+		│
+		│── Users / Groups / Service Principals / Managed Identities
+		│
+		├── Management Group
+		│		│
+		│		│── Subscription A
+		│   	│	  │
+		│   	│	  ├── Resource Group
+		│   	│	  │      ├── Storage Account
+		│   	│	  │      ├── Key Vault
+		│   	│	  │      ├── Data Factory
+		│   	│	  │      └── Databricks
+		│   	│	  │
+		│   	│	  └── Resource Group
+		│		│
+		│		└── Subscription B
+		│
+		└── Azure Resources access control applies throughout the hierarchy:
+			│
+			├── Azure RBAC (IAM)
+			├── ACLs
+			├── Resource Permissions
+			└── Network Rules		
+
+
+# Tenant:
+	- A Tenant is a dedicated instance of Microsoft Entra ID.
+	- A company can have one or multiple tenants. Every tenant contains one Microsoft Entra ID directory.
+	- Think of Tenant as: Azure Security Boundary
+	- Tenant = Entra ID Directory = Identity Boundary
+
+
+# Microsoft Entra ID (formerly Azure AD):
+
+- Microsoft Entra ID is Microsoft's cloud-based Identity and Access Management (IAM) service.
+
+- It answers 3 questions:
+	1. Who are you?
+	2. Can we trust you?
+	3. What resources can you access?
+	
+- Microsoft Entra ID provides:
+	- Authentication (Who are you?)
+	- Authorization (What can you access?)
+	- Identity Management
+	- Single Sign-On (SSO)
+	- Multi-Factor Authentication (MFA)
+	- Conditional Access
+	- Privileged Access Management
+- Microsoft Entra ID is the primary identity provider in Azure.
+
+
+# Authentication:
+	- Authentication = Who are you?
+	- Authentication = Entra ID
+	- Microsoft Entra ID verifies:
+		- Is this a valid user?
+		- Is the password correct?
+		- Is MFA successful?
+	- Things mana by Authentication:
+		- Users
+		- Groups
+		- Service Principals
+		- Managed Identities
+		
+		
+# Authorization:
+	- What are you allowed to do?"
+	- Authorization = Entra ID Identity + RBAC + ACLs + Resource Permissions
+	- Azure Checks Authorization:
+		1. Azure RBAC
+		2. Resource-specific Permissions
+		3. ACLs (ADLS Gen2)
+		4. Network Restrictions
+	- Identity is managed centrally in Entra ID, but Authorization can be managed in multiple places depending on the service.
+	- Authorization is primarily managed through Azure RBAC in IAM, 
+	- some services require additional controls such as ADLS ACLs, SQL database roles, Databricks permissions, and network security rules.
+	- Access control applies throughout the hierarchy:
+			Management Group
+				↓
+			Subscription
+				↓
+			Resource Group
+				↓
+			Resource
+	
+	# Authorization manage in Azure RBAC (IAM):
+	
+		[Management Group -> Subscription -> Resource Group -> Resource]
+									↓
+							Access Control (IAM)
+	
+	# Fine-Grained Authorization:	
+		1. ACLs:
+		- Only applicable to some services: Azure Data Lake Storage Gen2
+		- ACLs are NOT managed from IAM, This is a separate place for ADLS Gen2
+		- Managed from:
+			Storage Account
+				↓
+			Containers
+				↓
+			Folder
+				↓
+			Manage ACL
+		- Folder permissions: Read, Write, Execute
+		- ACL helps control folder-level permissions.
+			
+		2. Resource Permissions
+			- SQL Roles
+			- Databricks Permissions
+			- Power BI Roles
+			- Synapse Roles
+	
+	# Connectivity Authorization:
+		- Networking
+		- Firewall
+		- Private Endpoints
+		- VNets		
+		
+
+# Objects that are created and stored in Entra ID:
+1. Users
+2. Groups
+
+3. App Registrations
+
+4. Service Principals
+	- Usually created automatically when you create an App Registration.
+	- App Registration creates an Application Object. A Service Principal is then created in the tenant to represent that application.
+
+5. Managed Identities
+	- exist as identities in Entra ID.
+	- But you don't create them from Entra Portal. They are created when you enable Identity on an Azure resource.
+	- Managed Identity is a Service Principal that Azure automatically creates and manages for an Azure resource.
+	
+6. Enterprise Applications
+	- Enterprise Application = Service Principal representation of an application inside a tenant.
+
+7. Devices
+
+
+# Note: 
+	- Entra ID stores and manages multiple identity objects including Users, Groups, 
+		App Registrations, Service Principals, Enterprise Applications, and Managed Identities. 
+	- Users and Groups are manually created, 
+		while Service Principals and Managed Identities are often created automatically when applications or Azure resources are registered.
+	- Memory trick:	
+		- Human Identity → User
+		- Collection of Users → Group
+		- Application Identity → Service Principal
+		- Azure Resource Identity → Managed Identity
+		- Application Definition → App Registration
+		
+		
+# Access Control (IAM):
+	- Access Control (IAM) in the Azure Portal is one of the primary places where Azure Authorization is managed.
+	- It is Azure's interface for managing authorization through Azure RBAC. 
+	- It is used to assign roles like Reader, Contributor, Owner, 
+		and service-specific roles to users, groups, service principals, and managed identities. 
+	- Access Control (IAM) is the Azure portal interface used to manage Azure RBAC (Role-Based Access Control). It is responsible for authorization, meaning it determines what actions authenticated users, groups, service principals, and managed identities can perform on Azure resources.
+	- Most Azure resources support Access Control (IAM) because they integrate with Azure RBAC. 
+		Permissions can be assigned at Management Group, Subscription, Resource Group, and Resource levels.
+	- RBAC Hierarchy:
+		Management Group
+				↓
+			Subscription
+				↓
+		Resource Group
+				↓
+			Resource
+		
+		- Permissions inherit downward.
+		
+
+# Service Principal:						
+	Need identity for an application? → Service Principal
+		→ A Service Principal is created when an App Registration is created in Microsoft Entra ID
+		→ Service Principals for Azure DevOps, GitHub Actions, Terraform, external applications, or anything running outside Azure.
+		- The application object acts as a blueprint, and a Service Principal is generated as the application's identity. It typically authenticates using a client secret or certificate.
+
+
+# Managed Identity:	
+	Need identity for an Azure resource? → Managed Identity
+		→ Managed Identities for ADF, Synapse, Functions, Logic Apps, and Azure-hosted services.
+		
+
+# Azure Hierarchy:
+			Management Group
+				│
+				├── Subscription
+				│      │
+				│      ├── Resource Group
+				│      │       │
+				│      │       ├── Data Factory
+				│      │       ├── Databricks
+				│      │       ├── Storage Account
+				│      │       ├── Key Vault
+				│      │       └── Synapse
+				│      │
+				│      └── Resource Group
+				│
+				└── Subscription
+
+			
+# Management Group
+	- Management Groups are used to organize and govern multiple Azure subscriptions.
+	- Users are not stored inside Management Groups. However, RBAC roles can be assigned at the Management Group level.
+	- Use Cases:
+		1. Security Governance
+			- Apply policies to all subscriptions
+		2. Cost Governance
+			- Monitor multiple subscriptions together.
+		3. Compiance
+		4. Challenges
+	
+# Subscription:
+	- A Subscription is:
+		1. Billing Boundary
+		2. Access Boundary
+		3. Quota Boundary
+	- Every Azure resource belongs to a subscription.
+	- Use Cases:
+		1. Environment Separation: Dev, UAT, Prod
+		2. Cost Tracing: Project wise cost
+		3. Security
+		
+# Resource Group:
+	- Logical container for resources.
+	
+# Resource:
+	- Actual Azure services
+	
+
+==========================================================================================	
+# Whenever something fails, troubleshoot in this order:
+==========================================================================================
+1. Identity Exists?
+   (Entra ID)
+
+2. Authentication Successful?
+
+3. RBAC Assigned?
+   (IAM)
+
+4. ACL Assigned?
+   (ADLS)
+
+5. Service Permissions Assigned?
+
+6. Firewall / Network Open?
+
+7. Service Healthy?

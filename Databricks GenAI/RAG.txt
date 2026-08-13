@@ -1,0 +1,69 @@
+# RAG = Search relevant data + Give it to LLM + Generate accurate answer
+
+# RAG is a technique that enhances LLM responses by retrieving relevant external knowledge before generating an answer.
+
+# Problem with Pure LLMs:
+1. Hallucination
+	- Sometimes they confidently provide wrong information.
+
+2. No Company Knowledge
+
+3. Outdated Information
+	- New information is unknown unless retrieved externally.
+	
+# RAG enables LLMs to provide accurate, up-to-date, and organization-specific answers without retraining the model.
+
+# Architecture of RAG in Databricks
+		User Question
+			|
+			V
+		Embedding Model
+			|
+			V
+		Vector Search
+			|
+		Retrieve Relevant Documents
+			|
+			V
+		Prompt Construction
+			|
+			V
+		LLM
+			|
+			V
+		Final Response
+		
+# How to Evaluate RAG and Optimization:
+- A RAG system is successful only if:
+	- Retrieval is good
+	- Generated answer is good
+- Evaluation Metrics:
+	1. Context Relevance
+		- Does retrieval fetch the correct documents?
+	2. Answer Correctness
+		- Is generated answer accurate?
+	3. Groundedness
+		- Answer should come from retrieved documents.
+		- Not from model assumptions.
+	4. Faithfulness
+		- No hallucination.
+		- Answer must match source documents.
+	5. Latency
+		- How fast answer is generated.
+		- Example:
+			Good → 2 seconds
+			Poor → 20 seconds
+			
+# Optimization Techniques
+1. Better Chunking
+2. Better Embeddings: Use higher-quality embedding models.
+3. Better Retrieval
+	Use:
+		- Top-k tuning
+		- Hybrid search
+		- Reranking
+4. Better Prompt Engineering
+
+# RAG evaluation measures retrieval quality, answer accuracy, faithfulness, and latency, 
+	while optimization improves chunking, embeddings, retrieval, and prompting.
+	

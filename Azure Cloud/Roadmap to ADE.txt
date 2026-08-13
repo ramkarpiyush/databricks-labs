@@ -1,0 +1,92 @@
+Python
+SQL
+
+Databricks + Pyspark
+
+Azure:
+	- Azure Key Vault, , IAM, Microsoft Entra ID, Resource Groups, Azure RBAC, Managed Identity
+	- ADF, ADLS, Azure Monitor & Log Analytics
+	
+Microsoft Entra ID
+        │
+        ▼
+Managed Identity / Users / Groups / Service Principals
+        │
+        ▼
+Azure RBAC
+        │
+        ▼
+IAM (Access Control)
+        │
+        ▼
+Subscription
+        │
+        ▼
+Resource Group
+        │
+        ├─────────────┬──────────────┬─────────────┐
+        ▼             ▼              ▼             ▼
+      ADF          ADLS Gen2     Key Vault    Azure Monitor
+                                            & Log Analytics
+
+
+
+# Azure Storage:
+	- ADLS Gen2
+	- Storage security
+	- Replication
+	- Storage tiers
+
+# Azure Data Factory:
+	- IR
+	- Pipeline design
+	- Activities
+	- Monitoring
+	
+# Databricks
+	- Cluster
+	- Delta Lake
+	- Unity Catalog
+	- Spark
+	
+# Security:
+	- Authentication:
+		1. Service Principal
+		2. Managed Identity
+		3. OAuth
+		4. Entra ID
+	
+	- Authorization
+		- RBAC
+		- ACL
+	
+	- Key voult
+	
+	- Data Protection:
+		- Purview
+		- Sensitive Data Classification
+
+# CI/CD
+	- Azure DevOps
+		- Repos
+		- Branching Strategy
+		- Pull Requests
+		- YAML Pipelines
+		
+	- Databricks Deployment
+		- Asset Bundles
+		- Repos
+		- CICD Pipelines
+		
+# Monitoring & Operations
+	- Azure Monitor
+	- Log Analytics
+	
+# Azure Networking:
+	- VNet
+	- Subnets
+	- Private Endpoint
+	- Service Endpoint
+	- Private DNS Zone
+	- VPN Gateway
+	- Azure Firewall
